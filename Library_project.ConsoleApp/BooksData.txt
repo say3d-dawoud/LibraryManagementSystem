@@ -1,0 +1,21 @@
+*******************************
+The book Title is: sayed
+The book ISPN is: 1112
+The book author is: 
+The number of the copies are: 0
+The price of the book is: 0
+*******************************
+*******************************
+The book Title is: sayed
+The book ISPN is: 2333
+The book author is: sayed
+The number of the copies are: 1
+The price of the book is: 1
+*******************************
+*******************************
+The book Title is: queen
+The book ISPN is: 2014
+The book author is: om_calthom
+The number of the copies are: 2
+The price of the book is: 1000
+*******************************
