@@ -7,6 +7,9 @@ namespace Library_project.ConsoleApp
     internal class Program
     {
 
+        
+
+
         static void Main(string[] args)
         {
 
@@ -16,8 +19,8 @@ namespace Library_project.ConsoleApp
             Borrowing NewBorrow = new Borrowing(NewLibrary);
             Program CreatingFiles = new Program();
             CreatingFiles.CreateFiles();
-            NewLibrary.LoadBooks("C:\\\\Users\\\\dawou\\\\source\\\\repos\\\\Library_project\\\\Library_project.ConsoleApp\\\\BooksData.txt");
-            NewMember.LoadMembers("C:\\Users\\dawou\\source\\repos\\Library_project\\Library_project.ConsoleApp\\MembersData.txt");
+            NewLibrary.LoadBooks("AddPaths.Books");
+            NewMember.LoadMembers("AddPaths.Members");
             bool x = true;
 
             Console.BackgroundColor = ConsoleColor.Red;
@@ -168,13 +171,13 @@ namespace Library_project.ConsoleApp
         public void CreateFiles()
         {
 
-            if (!File.Exists("C:\\Users\\dawou\\source\\repos\\Library_project\\Library_project.ConsoleApp\\BooksData.txt"))
+            if (!File.Exists("AddPaths.Books"))
             {
-                File.Create("C:\\Users\\dawou\\source\\repos\\Library_project\\Library_project.ConsoleApp\\BooksData.txt").Close();
+                File.Create("AddPaths.Books").Close();
             }
-            if (!File.Exists("C:\\Users\\dawou\\source\\repos\\Library_project\\Library_project.ConsoleApp\\MembersData.txt"))
+            if (!File.Exists("AddPaths.Members"))
             {
-                File.Create("C:\\Users\\dawou\\source\\repos\\Library_project\\Library_project.ConsoleApp\\MembersData.txt").Close();
+                File.Create("AddPaths.Members").Close();
             }
         }
          

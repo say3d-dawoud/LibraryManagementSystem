@@ -56,11 +56,7 @@ namespace Library_project.ConsoleApp
                 BookName.Add(AddBook.ISPN, AddBook);
                 Console.WriteLine(AddBook.Title);
                 Console.WriteLine(AddBook.ISPN);
-/*                string BookDataToStore = $"*******************************\nThe book Title is: {BookName[AddBookIspn].Title}\nThe book ISPN is: {BookName[AddBookIspn].ISPN  }\nThe book author is: {BookName[AddBookIspn].Author}\nThe number of the copies are: {BookName[AddBookIspn].Copies}\nThe price of the book is: {BookName[AddBookIspn].Price}\n*******************************";
 
-                File.AppendAllText("C:\\Users\\dawou\\source\\repos\\Library_project\\Library_project.ConsoleApp\\BooksData.txt", BookDataToStore + Environment.NewLine);
-                
- */
             Console.WriteLine("The book has been added successfully");
                 Console.WriteLine("Do you want to add another book? y/n");
                 string WetherToAddOrNot = Console.ReadLine();
@@ -198,7 +194,7 @@ namespace Library_project.ConsoleApp
 
         public void SaveBookData(Book book)
         {
-            string path = "C:\\Users\\dawou\\source\\repos\\Library_project\\Library_project.ConsoleApp\\BooksData.txt";
+            string path = "AddPaths.Books";
             string backup = path + ".bak";
 
             if (File.Exists(backup))

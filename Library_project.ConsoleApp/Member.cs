@@ -143,7 +143,7 @@ namespace Library_project.ConsoleApp
         }
         public void SaveMemberData()
         {
-            string path = "C:\\Users\\dawou\\source\\repos\\Library_project\\Library_project.ConsoleApp\\MembersData.txt";
+            string path = "AddPath.Members";
             string backup = path + ".bak";
 
             if (File.Exists(backup))

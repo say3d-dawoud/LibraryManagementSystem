@@ -1,8 +1,4 @@
 *******************************
-user name is: zoz
-password is: 11112222
-*******************************
-*******************************
-user name is: jody
-password is: 2562014jody
+user name is: Sayed
+password is: 1112223333
 *******************************
