@@ -37,7 +37,7 @@ namespace Library_project.ConsoleApp
                 Console.WriteLine("Welcome to the Open Library: ");
                 Console.WriteLine("1- Books");
                 Console.WriteLine("2- Members");
-                Console.WriteLine("3- Buying and borrowing");
+                Console.WriteLine("3- Purchasing and borrowing");
                 Console.WriteLine("4- Save and Exit");
                 Console.WriteLine("------------------------------------------------------------------------------");
 
