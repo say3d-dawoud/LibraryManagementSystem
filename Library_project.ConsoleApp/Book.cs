@@ -14,26 +14,21 @@ namespace Library_project.ConsoleApp
                 Console.Write("Enter the book name: ");
                 string AddBookName = Console.ReadLine();
                 if (AddBookName.IsWhiteSpace()) { Console.WriteLine("Invalid input"); return; }
-                Console.Write("Enter the book ISPN: ");
-                Console.BackgroundColor = ConsoleColor.Red;
-                Console.ForegroundColor = ConsoleColor.White;
-                Console.WriteLine("Once you Enter the ISPN you CAN'T change it");
-                Console.WriteLine("If you want to change you will have first to delete the book and add it again");
+               
 
                 Console.BackgroundColor= ConsoleColor.Black;
                 Console.ForegroundColor= ConsoleColor.White;
 
-                int AddBookIspn = int.Parse(Console.ReadLine());
+                int AddBookIspn = Input.ReadInt("Enter the book ISPN: IT MUST BE BETWEEN 1000-9999\nOnce you Enter the ISPN you CAN'T change it\nIf you want to change you will have first to delete the book and add it again");
                 if (9999 < AddBookIspn || AddBookIspn < 1000) { Console.WriteLine("The ISPN must has 4 digits"); break; }
                 Console.Write("Enter the book Author: ");
                 Console.WriteLine("If you want to skip press enter");
                 string AddBookAuthor = Console.ReadLine();
-                Console.Write("Enter the book number of copies: ");
-                Console.WriteLine("If you want to skip press 0");
-                int AddBookCopies = int.Parse(Console.ReadLine());
-                Console.Write("Enter the book price");
-                Console.WriteLine("If you want to skip press 0");
-                float AddBookPrice = float.Parse(Console.ReadLine());
+            
+                int AddBookCopies = Input.ReadInt("Enter the book number of copies: \n\"If you want to skip press 0\n");
+          
+               // Need to change float to decimal!
+                float AddBookPrice = Input.ReadInt("Enter the book price\nIf you want to skip press 0\n)");
 
 
                 if (AddBookPrice < 0 || AddBookCopies <0) {
@@ -77,9 +72,8 @@ namespace Library_project.ConsoleApp
                 
                 Console.Write("Enter the book name: ");
                 string OriginalBookName = Console.ReadLine();
-                Console.Write("Enter the book ISPN: ");
-                int OriginalBookISPN = int.Parse(Console.ReadLine());
-
+                int OriginalBookISPN = Input.ReadInt("Enter the book ISPN: ");
+               
 
                
 
@@ -117,14 +111,14 @@ namespace Library_project.ConsoleApp
                                 Console.WriteLine($"Updated Book's Author: {BookName[OriginalBookISPN].Author}");
                                 break;
                             case "3":
-                                Console.WriteLine("What is the new book's copies?");
-                                int EditedBookCopies = int.Parse(Console.ReadLine());
+                           
+                                int EditedBookCopies = Input.ReadInt("What is the new book's copies?");
                                 BookName[OriginalBookISPN].Copies = EditedBookCopies;
                                 Console.WriteLine($"Updated Book Copies: {BookName[OriginalBookISPN].Copies}");
                                 break;
                             case "4":
-                                Console.WriteLine("What is the new book name?");
-                                float EditedBookPrice = float.Parse(Console.ReadLine());
+                            
+                                float EditedBookPrice = Input.ReadInt("What is the new book price?");
                                 BookName[OriginalBookISPN].Price = EditedBookPrice;
                                 Console.WriteLine($"Updated Book Price: {BookName[OriginalBookISPN].Price}");
 
@@ -149,8 +143,8 @@ namespace Library_project.ConsoleApp
         {
             Console.WriteLine("What is the name of the book you want to delete?");
             string NameToDelete = Console.ReadLine();
-            Console.WriteLine("What is the Ispn of the book");
-            int IspnToDelete = int.Parse(Console.ReadLine());
+          
+            int IspnToDelete = Input.ReadInt("What is the Ispn of the book");
 
 
             
@@ -174,8 +168,8 @@ namespace Library_project.ConsoleApp
         {
             Console.WriteLine("Enter the book name");
             string BookNameToShow = Console.ReadLine();
-            Console.WriteLine("Enter the book Ispn");
-            int BookIspnToShow = int.Parse(Console.ReadLine());
+          
+            int BookIspnToShow = Input.ReadInt("Enter the book Ispn");
             if (BookName.ContainsKey(BookIspnToShow))
             {
                 Console.WriteLine($"The book name is: {BookName[BookIspnToShow].Title}");
@@ -194,7 +188,8 @@ namespace Library_project.ConsoleApp
 
         public void SaveBookData(Book book)
         {
-            string path = "AddPaths.Books";
+            string path = AppPaths.Books;
+
             string backup = path + ".bak";
 
             if (File.Exists(backup))
@@ -214,6 +209,9 @@ namespace Library_project.ConsoleApp
                 sb.AppendLine($"The price of the book is: {theBook.Price}");
                 sb.AppendLine("*******************************");
             }
+
+            Console.WriteLine($"Saving {BookName.Count} books to {path}");
+
 
             File.WriteAllText(path, sb.ToString());
         }
@@ -255,10 +253,20 @@ namespace Library_project.ConsoleApp
                 string value = text.Substring(index + 1).Trim();
 
                 if (label.Contains("Title")) current.Title = value;
-                else if (label.Contains("ISPN")) current.ISPN = int.Parse(value);
+                else if (label.Contains("ISPN"))
+                {
+                    if (int.TryParse(value, out int ispn)) current.ISPN = ispn;
+                }
                 else if (label.Contains("author")) current.Author = value;
-                else if (label.Contains("copies")) current.Copies = int.Parse(value);
-                else if (label.Contains("price")) current.Price = float.Parse(value);
+                else if (label.Contains("copies"))
+                {
+                    if (int.TryParse(value, out int copies)) current.Copies = copies;
+                }
+                else if (label.Contains("price"))
+                {
+                    if (float.TryParse(value, out float price)) current.Price = price;
+                }
+
             }
         }
 

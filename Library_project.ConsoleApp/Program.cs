@@ -19,8 +19,9 @@ namespace Library_project.ConsoleApp
             Borrowing NewBorrow = new Borrowing(NewLibrary);
             Program CreatingFiles = new Program();
             CreatingFiles.CreateFiles();
-            NewLibrary.LoadBooks("AddPaths.Books");
-            NewMember.LoadMembers("AddPaths.Members");
+            NewLibrary.LoadBooks(AppPaths.Books);
+            NewMember.LoadMembers(AppPaths.Members);
+
             bool x = true;
 
             Console.BackgroundColor = ConsoleColor.Red;
@@ -166,26 +167,31 @@ namespace Library_project.ConsoleApp
             //Console.WriteLine("Working");
             NewLibrary.SaveBookData(NewBook);
             NewMember.SaveMemberData();
+
+
+            Console.WriteLine("Data saved. Press Enter to close");
+            Console.ReadLine();
+
         }
 
         public void CreateFiles()
         {
+            Directory.CreateDirectory(AppPaths.DataFolder);
 
-            if (!File.Exists("AddPaths.Books"))
+            if (!File.Exists(AppPaths.Books))
             {
-                File.Create("AddPaths.Books").Close();
+                File.Create(AppPaths.Books).Close();
             }
-            if (!File.Exists("AddPaths.Members"))
+            if (!File.Exists(AppPaths.Members))
             {
-                File.Create("AddPaths.Members").Close();
+                File.Create(AppPaths.Members).Close();
             }
         }
-         
-      
 
 
 
-        }
+
+    }
 
 
 

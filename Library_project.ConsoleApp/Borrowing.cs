@@ -58,52 +58,46 @@ namespace Library_project.ConsoleApp
             }
         }
 
-        public void Borrow()
+       
+           public void Borrow()
         {
             Console.Clear();
-            Console.WriteLine("Enter the name of the book you want to buy?");
-            string BookNameToBuy = Console.ReadLine();
+            Console.WriteLine("Enter the name of the book you want to borrow?");
+            string BookNameToBorrow = Console.ReadLine();
+            bool found = false;
+
             foreach (var book in BorrowingBook.BookName)
             {
+                if (book.Value.Title != BookNameToBorrow) continue;
 
+                found = true;
 
-                if (book.Value.Title == BookNameToBuy)
+                if (book.Value.Price == 0)
                 {
-                    
-                    if (book.Value.Price == 0)
-                    {
-                        Console.WriteLine("Sorry, the price isn't defined you cant buy it");
-
-
-                    }
-                    else if (book.Value.Copies == 0)
-                    {
-                        Console.WriteLine("Sorry, The book is out of stock");
-                    }
-                    else if (book.Value.Copies != 0 && book.Value.Price != 0)
-                    {
-                        {
-                            Console.WriteLine($"Book found! And it's borrowing price is 25% of the book's price, which is equal to = {book.Value.Price * 0.25}");
-                            Console.WriteLine("Do you want to buy it? y/n");
-                            string bookBuyingChoice = Console.ReadLine();
-                            if (bookBuyingChoice == "y")
-                            {
-                                Console.WriteLine("successful process, Thank you for using our library");
-                                book.Value.Copies -= 1;
-
-
-
-
-
-
-                            }
-
-                        }
-
-                    }
-
+                    Console.WriteLine("Sorry, the price isn't defined so it can't be borrowed");
                 }
-                else { Console.WriteLine("Invalid option"); break; }
+                else if (book.Value.Copies == 0)
+                {
+                    Console.WriteLine("Sorry, The book is out of stock");
+                }
+                else
+                {
+                    Console.WriteLine($"Book found! Its borrowing price is 25% of the book's price, which is {book.Value.Price * 0.25}");
+                    Console.WriteLine("Do you want to borrow it? y/n");
+                    string borrowChoice = Console.ReadLine();
+                    if (borrowChoice == "y")
+                    {
+                        Console.WriteLine("successful process, Thank you for using our library");
+                        book.Value.Copies -= 1;
+                    }
+                }
+
+                break;
+            }
+
+            if (!found)
+            {
+                Console.WriteLine("Book isn't found");
             }
         }
 

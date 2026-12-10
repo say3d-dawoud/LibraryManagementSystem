@@ -17,8 +17,8 @@ namespace Library_project.ConsoleApp
 
             while (true)
             {
-                Console.WriteLine("Do you have a user account y/n");
-                char BeforeChecking = char.Parse(Console.ReadLine().ToLower());
+               
+                char BeforeChecking = Input.ReadYesNo("Do you have a user account y/n");
                 switch (BeforeChecking)
                 {
                     case 'y':
@@ -28,27 +28,19 @@ namespace Library_project.ConsoleApp
                         Console.WriteLine("Enter the password");
                         string UserPasswordToCheck = Console.ReadLine();
 
-                        if (members.ContainsValue(UserPasswordToCheck) == false || members.ContainsKey(UsernameToCheck) == false)
+                        if (!members.TryGetValue(UsernameToCheck, out string? storedPassword) || storedPassword != UserPasswordToCheck)
                         {
-
                             Console.WriteLine("User is not found");
                             break;
-
-
-
-
                         }
-                        else if (members.ContainsValue(UserPasswordToCheck) && members.ContainsKey(UsernameToCheck))
-                        {
-                            return CheckResult.Continue;
-                        }
-                        break;
+                        return CheckResult.Continue;
+
 
                     case 'n':
 
-                        Console.WriteLine("Do you want to add a member? y/n");
+                   
 
-                        char WetherToAdd = char.Parse(Console.ReadLine().ToLower());
+                        char WetherToAdd = Input.ReadYesNo("Do you want to add a member? y/n");
                         if (WetherToAdd == 'y')
 
                         {
@@ -75,7 +67,7 @@ namespace Library_project.ConsoleApp
 
 
 
-
+            
         }
 
         internal bool AddMember()
@@ -119,22 +111,15 @@ namespace Library_project.ConsoleApp
                 string UsernameToCheck = Console.ReadLine();
                 Console.WriteLine("Enter the password");
                 string UserPasswordToCheck = Console.ReadLine();
-                if (members.ContainsKey(UsernameToCheck) == false || members.ContainsValue(UserPasswordToCheck) == false)
+                if (!members.TryGetValue(UsernameToCheck, out string? storedPassword) || storedPassword != UserPasswordToCheck)
                 {
-
                     Console.WriteLine("User is not found");
                     return;
-
-
-
-
                 }
-                else
-                {
-                    members.Remove(UsernameToCheck);
-                    Console.WriteLine("The user has been deleted");
-                    return;
-                }
+                members.Remove(UsernameToCheck);
+                Console.WriteLine("The user has been deleted");
+                return;
+
             }
 
 
@@ -143,7 +128,7 @@ namespace Library_project.ConsoleApp
         }
         public void SaveMemberData()
         {
-            string path = "AddPath.Members";
+            string path = AppPaths.Members;
             string backup = path + ".bak";
 
             if (File.Exists(backup))
